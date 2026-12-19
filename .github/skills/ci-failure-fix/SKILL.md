@@ -42,7 +42,8 @@ and explain what you ran and what you saw.
 - Change as few lines as possible.
 - Fix the code, not the test. Never delete, skip, or loosen a test, and never
   change an expected value just to make it pass.
-- Do not edit `.github/workflows/`, add dependencies, or touch secrets.
+- Do not edit anything under `.github/` or `tools/`, add dependencies, or
+  touch secrets.
 - Lint and format errors: run `ruff check --fix .` and `ruff format .`, then
   review the diff.
 
@@ -51,6 +52,9 @@ and explain what you ran and what you saw.
 Run all four commands from step 2 again. Every one must pass.
 
 ## 6. Write the pull request
+
+Branch: use the name the task gives you (normally `ci-fix/pr-<number>`), and
+target the base branch the task names, usually the failing PR's branch.
 
 Title: `fix(ci): <what was broken>`
 

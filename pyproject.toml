@@ -1,0 +1,16 @@
+[project]
+name = "ci-fixer-sandbox"
+version = "0.1.0"
+description = "Sample shop code for experimenting with an AI agent that proposes CI fixes"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

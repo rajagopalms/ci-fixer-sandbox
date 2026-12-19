@@ -1,3 +1,5 @@
+import os
+
 """Price calculations for a small online shop.
 
 Sample code for the CI fixer sandbox: small enough to read in a minute,

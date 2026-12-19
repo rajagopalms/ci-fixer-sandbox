@@ -43,6 +43,17 @@ def order_total(
 
 
 def format_inr(amount: Decimal) -> str:
+    """Indian digit grouping: 1234567.5 -> '₹12,34,567.50'."""
     amount = to_money(amount)
     sign = "-" if amount < 0 else ""
-    return f"{sign}₹{abs(amount):,.2f}"
+    rupees, paise = f"{abs(amount):.2f}".split(".")
+    if len(rupees) > 3:
+        head, tail = rupees[:-3], rupees[-3:]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        rupees = ",".join(groups) + "," + tail
+    return f"{sign}₹{rupees}.{paise}"
